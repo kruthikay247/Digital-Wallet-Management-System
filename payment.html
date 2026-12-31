@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+
+{% block title %}Payment Confirmation{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Payment Successful!</h1>
+
+    <h1>✓</h1>
+
+    <p>Your simulated payment has been completed successfully.</p>
+
+    <div class="stat">
+        <h3>Amount Added</h3>
+        <h1>₹{{ amount }}</h1>
+    </div>
+
+    <p>Your wallet balance has been updated.</p>
+
+    <div class="actions">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('transactions') }}">View Transactions</a>
+    </div>
+</div>
+
+{% endblock %}

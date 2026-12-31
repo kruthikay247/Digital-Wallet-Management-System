@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Welcome, {{ name }}!</h1>
+    <p>Your Digital Wallet Dashboard</p>
+
+    <div class="stat">
+        <h3>Available Wallet Balance</h3>
+        <h1>₹{{ balance }}</h1>
+    </div>
+
+    <h2>Wallet Services</h2>
+
+    <div class="actions">
+
+        <a href="{{ url_for('add_money') }}">
+            Add Money
+        </a>
+
+        <a href="{{ url_for('send_money') }}">
+            Send Money
+        </a>
+
+        <a href="{{ url_for('transactions') }}">
+            Transaction History
+        </a>
+
+        <a href="{{ url_for('profile') }}">
+            My Profile
+        </a>
+
+        {% if session.get('role') == 'admin' %}
+    <a href="{{ url_for('admin') }}" class="btn">
+        Admin Dashboard
+    </a>
+{% endif %}
+            Admin Dashboard
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

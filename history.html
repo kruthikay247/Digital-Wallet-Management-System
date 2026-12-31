@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Transaction History</h2>
+
+    <form method="GET" action="{{ url_for('transactions') }}">
+        <label>Search Description</label>
+        <input type="text" name="q"
+               value="{{ search }}"
+               placeholder="Search transactions">
+
+        <label>Transaction Type</label>
+        <select name="type">
+            <option value="all"
+                {% if selected_type == 'all' %}selected{% endif %}>
+                All Transactions
+            </option>
+            <option value="credit"
+                {% if selected_type == 'credit' %}selected{% endif %}>
+                Money Added / Received
+            </option>
+            <option value="debit"
+                {% if selected_type == 'debit' %}selected{% endif %}>
+                Money Sent
+            </option>
+        </select>
+
+        <button type="submit" class="btn">Search</button>
+        <a href="{{ url_for('transactions') }}">Clear Filters</a>
+    </form>
+
+    <p>
+        <a class="btn"
+           href="{{ url_for('download_transactions') }}">
+            Download CSV
+        </a>
+    </p>
+
+    <h3>Your Transactions</h3>
+
+    {% if transactions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction[0] }}</td>
+                <td>₹{{ transaction[1] }}</td>
+                <td>{{ transaction[2] }}</td>
+                <td>{{ transaction[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No transactions found.</p>
+    {% endif %}
+
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+</div>
+{% endblock %}

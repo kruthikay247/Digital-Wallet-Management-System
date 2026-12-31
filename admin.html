@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>Admin Dashboard</h1>
+
+    <p>Digital Wallet Administration Panel</p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3>Total Users</h3>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="stat">
+            <h3>Total Transactions</h3>
+            <h2>{{ total_transactions }}</h2>
+        </div>
+
+        <div class="stat">
+            <h3>Total Wallet Balance</h3>
+            <h2>₹{{ total_balance }}</h2>
+        </div>
+
+    </div>
+
+    <h2>Registered Users</h2>
+
+    <div class="table-wrap">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user[0] }}</td>
+                    <td>{{ user[1] }}</td>
+                    <td>{{ user[2] }}</td>
+                    <td>{{ user[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</div>
+
+{% endblock %}
